@@ -1,0 +1,6 @@
+{
+  "name": "स्टाफ पोर्टल",
+  "description": "स्टाफ लॉगिन और प्रमाणीकरण ऐप (Google साइन-इन और ईमेल लॉगिन के साथ)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

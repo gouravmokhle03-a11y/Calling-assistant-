@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Authorized staff allowlist entry keyed by normalized email or document ID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Lowercase email address of the authorized staff member."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the staff member."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["staff", "admin"],
+          "description": "Assigned role for the staff member."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the staff member currently has active access."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["email", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile scoped to the signed-in Firebase user UID.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Authentication UID matching the document ID."
+        },
+        "email": {
+          "type": "string",
+          "description": "Normalized email address of the signed-in user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name."
+        },
+        "providerId": {
+          "type": "string",
+          "description": "Primary authentication provider identifier (google.com or password)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "email", "displayName", "providerId", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/staff/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Allowlist of authorized staff emails; each verified user may read only their own staff entry."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user profile document strictly isolated to the owning Firebase UID."
+    }
+  }
+}
